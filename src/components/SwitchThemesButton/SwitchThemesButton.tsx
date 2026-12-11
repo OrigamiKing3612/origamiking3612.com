@@ -1,11 +1,11 @@
-import { MoonIcon, SunIcon } from "lucide-solid";
-import { createSignal, onMount } from "solid-js";
+import { MoonIcon, SunIcon } from "@lucide/solid";
+import { createSignal, onSettled } from "solid-js";
 import "./SwitchThemesButton.css";
 
 export function SwitchThemesButton() {
     const [colorMode, setColorMode] = createSignal<"light" | "dark" | "system">("light");
 
-    onMount(() => {
+    onSettled(() => {
         const saved = localStorage.getItem("color-mode");
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
